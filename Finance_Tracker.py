@@ -1,20 +1,22 @@
 
 import tkinter as tk
+import numpy as np
+import matplotlib as plt
 
-class Application(tk.Frame):
-   def __init__(self, master=None):
-       super().__init__(master)
-       self.master = master
 
-       # Set the frame's title
-       self.master.title("An Empty Frame")
-       self.pack()
 
-app_frame = tk.Tk()
-app_frame.geometry("400x400")
+frame = tk.Frame()
+frame.geometry("600x600")
+canvas = tk.Canvas(frame, width=400, height=400)
 
-app = Application(master=app_frame)
-app.mainloop()
+labels = ['Rent', 'Utilities', 'Groceries', 'Transportation', 'Entertainment']
+sizes = [750, 200, 300, 150, 100]
+
+fig, ax = plt.subplots()
+ax.pie(sizes, labels=labels)
+
+canvas.backends.backend_tkagg.FigureCanvasTkAgg(fig, frame)
+canvas.draw()
 
 
 ## def add(num1, num2):
