@@ -10,15 +10,29 @@ categories = {} #Dictionary used for categories and their corresponding budgets
 transactions = [] #List for storing transactions the user makes
 income = 0 #User's monthly income
 
+def tBtnPressed():
+    """Operations to be done when the Transaction button is pressed"""
+    pass
 
+def cBtnPressed():
+    """Operations to be done when the Categories button is pressed"""
+    pass
+
+def qBtnPressed():
+    """Operations to be done when the Quit button is pressed"""
+    pass
 
 def main():
+    ### Ensures the correct variables are used when called ###
+    global categories
+    global transactions
+    global income
     #### Check for categories.txt file ####   
     if os.path.exists("categories.txt"):
         file = open("categories.txt", "r")
         for line in file:
             divider = line.find("|")
-            categories[line[0:divider]] = float(line[divider + 1:len(line)]) #grab the label and pair it with its numeric valu
+            categories[line[0:divider]] = float(line[divider + 1:len(line)]) #grab the label and pair it with its numeric value
         file.close()
     else:
         open("categories.txt", "x").close() #file created
