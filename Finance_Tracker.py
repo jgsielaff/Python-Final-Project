@@ -5,6 +5,17 @@ from matplotlib.backends.backend_tkagg import FigureCanvasTkAgg
 from matplotlib.figure import Figure
 import os
 
+class Transaction:
+    def __init__(self, amount, category):
+        """amount: The amount in dollars that the transaction is.
+            category: The category in the budget that the transaction was made under."""
+        self.amount = amount
+        self.category = category
+
+    def needMisc(self, value):
+        self.amount = value
+    
+
 ### Global Variables ###
 categories = {} #Dictionary used for categories and their corresponding budgets
 transactions = [] #List for storing transactions the user makes
@@ -53,6 +64,14 @@ def main():
     else:
         open("income.txt", "x").close() #file created
 
+    ### Create a Miscellaneous category if there is leftover income ###
+    sum = 0
+    for key in categories:
+        sum += categories[key]
+
+    misc = income - sum
+    categories["Misc."] = misc
+
     #### Matplotlib & Tkinter Setup ####
     root = tk.Tk()
 
@@ -79,9 +98,11 @@ def main():
     frame.pack()
 
     #### Buttons ####
+    homeButton = tk.Button(frame, text = "Home")
+    homeButton.pack(pady=10)
     transactionButton = tk.Button(frame, text = "Transactions")
     transactionButton.pack(pady=10)
-    categoryButton = tk.Button(frame, text = "Edit/View Categories")
+    categoryButton = tk.Button(frame, text = "Edit Categories")
     categoryButton.pack(pady=10)
     quitButton = tk.Button(frame, text = "Save & Quit")
     quitButton.pack(pady=10)

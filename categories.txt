@@ -1,0 +1,4 @@
+Housing|270
+Food|90
+Gas|340.55
+Insurance|49.99
