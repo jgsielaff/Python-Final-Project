@@ -21,22 +21,22 @@ categories = {} #Dictionary used for categories and their corresponding budgets
 transactions = [] #List for storing transactions the user makes
 income = 0 #User's monthly income
 
-def tBtnPressed():
-    """Operations to be done when the Transaction button is pressed"""
-    pass
 
-def cBtnPressed():
-    """Operations to be done when the Categories button is pressed"""
-    pass
+### TKinter Matplotlib Setup ###
+root = -1
+frame = -1
+title = -1
+figure = -1
+canvas = -1
+widget = -1
 
-def qBtnPressed():
-    """Operations to be done when the Quit button is pressed"""
-    pass
-
-def main():
-    ### Ensures the correct variables are used when called ###
-    global categories
-    global transactions
+def hbtnPressed():
+    """Opertaions to be done when the home button is pressed, or when program starts up."""
+    global root
+    global frame
+    global title
+    global figure
+    global canvas
     global income
     #### Check for categories.txt file ####   
     if os.path.exists("categories.txt"):
@@ -62,7 +62,68 @@ def main():
         income = float(file.read()) #store the income
         file.close()
     else:
-        open("income.txt", "x").close() #file created
+        file = open("income.txt", "w") #file created and write a placeholder value to it to avoid errors
+        file.write("1.00")
+        file.close()
+
+    root = tk.Tk() #Opens tk window
+    frame = tk.Frame(root) #Adds frame to root allowing for graphics
+    title = tk.Label(text = "Finance Tracker") #Title on root window
+    title.config(font=("Arial", 24))
+    figure = Figure()
+    canvas = FigureCanvasTkAgg(figure, master = root)
+
+
+def tBtnPressed():
+    """Operations to be done when the Transaction button is pressed"""
+
+    pass
+
+def cBtnPressed():
+    """Operations to be done when the Categories button is pressed"""
+    removePieChart()
+    categories.pop("Misc")
+    keys = []
+    vals = []
+    for key, value in categories:
+        keys.append(key)
+        vals.append(value)
+
+    for i in range(0, len(keys)): #Display all the categories for the user
+        tk.Label(text = keys[i], x = 50, y = (50 * i) + 50).pack()
+        tk.Label(text = vals[i], x = 100, y = (50 * i) + 50).pack()
+        if (i == (len(keys) - 1)):
+            tk.Entry(master = root)
+            tk.Entry(master = root)
+
+
+    
+def qBtnPressed():
+    """Operations to be done when the Quit button is pressed"""
+    pass
+
+def createPieChart(values, labels=None):
+    global widget
+    global figure
+    global canvas
+    figure.add_subplot(111).pie(values, labels=labels)
+    canvas = FigureCanvasTkAgg(figure, master=frame)
+    canvas.draw()
+    widget = canvas.get_tk_widget().pack(pady=10)
+
+def removePieChart():
+    widget.pack_forget()
+    
+
+
+
+def main():
+    ### Ensures the correct variables are used when called ###
+    global categories
+    global transactions
+    global income
+    
+        
 
     ### Create a Miscellaneous category if there is leftover income ###
     sum = 0
@@ -70,19 +131,11 @@ def main():
         sum += categories[key]
 
     misc = income - sum
-    categories["Misc."] = misc
+    categories["Misc"] = misc
 
     #### Matplotlib & Tkinter Setup ####
-    root = tk.Tk()
-
-
-    frame = tk.Frame(root)
-    label = tk.Label(text = "Finance Tracker")
-    label.config(font=("Arial", 24))
-    label.pack()
-
-    figure = Figure()
-    chart = figure.add_subplot(111)
+    
+    
 
     labels = categories.keys()
     sizes = categories.values()
@@ -91,56 +144,19 @@ def main():
     else: #In case there are no categories yet
         chart.pie([1], labels=["No categories"])
 
-    canvas = FigureCanvasTkAgg(figure, master=frame)
-    canvas.draw()
-    canvas.get_tk_widget().pack(pady=10)
+    
 
     frame.pack()
 
     #### Buttons ####
-    homeButton = tk.Button(frame, text = "Home")
-    homeButton.pack(pady=10)
-    transactionButton = tk.Button(frame, text = "Transactions")
-    transactionButton.pack(pady=10)
-    categoryButton = tk.Button(frame, text = "Edit Categories")
-    categoryButton.pack(pady=10)
-    quitButton = tk.Button(frame, text = "Save & Quit")
-    quitButton.pack(pady=10)
+    homeButton = tk.Button(frame, text = "Home").pack(pady = 10)
+    transactionButton = tk.Button(frame, text = "Transactions", command = tBtnPressed).pack(pady = 10)
+    categoryButton = tk.Button(frame, text = "Edit Categories", command = cBtnPressed).pack(pady = 10)
+    quitButton = tk.Button(frame, text = "Save & Quit", command = qBtnPressed).pack(pady = 10)
 
     root.mainloop()
 
-## root = tk.Tk()
-# frame = tk.Frame(root)
-# frame.title("Finance Tracker")
-# frame.geometry("600x600")
 
-# figure = Figure()
-# chart = figure.add_subplot(111)
-# chart.pie([750, 200, 300, 150, 100], labels=['Rent', 'Utilities', 'Groceries', 'Transportation', 'Entertainment'])
-
-# canvas = FigureCanvasTkAgg(figure, master=frame)
-# canvas.get_tk_widget().pack(pady=10)
-# canvas.draw()
-
-
-# frame.pack()
-## root.mainloop()
-
-## frame = tk.Tk()
-# frame.geometry("600x600")
-# canvas = tk.Canvas(frame, bg="white", width=600, height=600)
-
-# labels = ['Rent', 'Utilities', 'Groceries', 'Transportation', 'Entertainment']
-# sizes = [750, 200, 300, 150, 100]
-
-# canvas.pack(pady=10)
-# button = canvas.create_rectangle(50, 450, 200, 550, fill="green", outline="black")
-
-# chart = plt.pie(sizes)
-# #plt.show()
-# canvas.insert(0, chart)
-
-## frame.mainloop()
 
 if __name__ == "__main__":
     main()
