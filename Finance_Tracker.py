@@ -12,8 +12,6 @@ class Transaction:
         self.amount = amount
         self.category = category
 
-    def needMisc(self, value):
-        self.amount = value
     
 
 ### Global Variables ###
@@ -23,12 +21,19 @@ income = 0 #User's monthly income
 
 
 ### TKinter Matplotlib Setup ###
-root = -1
-frame = -1
-title = -1
-figure = -1
-canvas = -1
-widget = -1
+root = None
+frame = None
+title = None
+figure = None
+canvas = None
+widget = None
+
+### Buttons ###
+homeButton = None
+categoryButton = None
+transactionButton = None
+quitButton = None
+
 
 def hbtnPressed():
     """Opertaions to be done when the home button is pressed, or when program starts up."""
@@ -66,12 +71,18 @@ def hbtnPressed():
         file.write("1.00")
         file.close()
 
+    ### Setup tkinter ###
     root = tk.Tk() #Opens tk window
     frame = tk.Frame(root) #Adds frame to root allowing for graphics
     title = tk.Label(text = "Finance Tracker") #Title on root window
     title.config(font=("Arial", 24))
-    figure = Figure()
-    canvas = FigureCanvasTkAgg(figure, master = root)
+    title.pack()
+    createPieChart(categories.values(), categories.keys())
+    if (homeButton == None): # Create the buttons on start but not when home button is pressed
+        createButtons()
+
+    frame.pack()
+    root.mainloop()
 
 
 def tBtnPressed():
@@ -106,14 +117,26 @@ def createPieChart(values, labels=None):
     global widget
     global figure
     global canvas
+    figure = Figure()
     figure.add_subplot(111).pie(values, labels=labels)
     canvas = FigureCanvasTkAgg(figure, master=frame)
     canvas.draw()
     widget = canvas.get_tk_widget().pack(pady=10)
 
 def removePieChart():
+    global widget
     widget.pack_forget()
-    
+
+def createButtons():
+    global homeButton
+    global transactionButton
+    global categoryButton
+    global quitButton
+    homeButton = tk.Button(frame, text = "Home").pack(pady = 10)
+    transactionButton = tk.Button(frame, text = "Transactions", command = tBtnPressed).pack(pady = 10)
+    categoryButton = tk.Button(frame, text = "Edit Categories", command = cBtnPressed).pack(pady = 10)
+    quitButton = tk.Button(frame, text = "Save & Quit", command = qBtnPressed).pack(pady = 10)
+
 
 
 
@@ -123,38 +146,9 @@ def main():
     global transactions
     global income
     
-        
-
-    ### Create a Miscellaneous category if there is leftover income ###
-    sum = 0
-    for key in categories:
-        sum += categories[key]
-
-    misc = income - sum
-    categories["Misc"] = misc
-
-    #### Matplotlib & Tkinter Setup ####
-    
-    
-
-    labels = categories.keys()
-    sizes = categories.values()
-    if (len(sizes) > 0):
-        chart.pie(sizes, labels=labels)
-    else: #In case there are no categories yet
-        chart.pie([1], labels=["No categories"])
+    hbtnPressed()
 
     
-
-    frame.pack()
-
-    #### Buttons ####
-    homeButton = tk.Button(frame, text = "Home").pack(pady = 10)
-    transactionButton = tk.Button(frame, text = "Transactions", command = tBtnPressed).pack(pady = 10)
-    categoryButton = tk.Button(frame, text = "Edit Categories", command = cBtnPressed).pack(pady = 10)
-    quitButton = tk.Button(frame, text = "Save & Quit", command = qBtnPressed).pack(pady = 10)
-
-    root.mainloop()
 
 
 
