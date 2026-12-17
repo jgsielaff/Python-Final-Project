@@ -1,0 +1,5 @@
+Food|12
+Food|14
+Subs|8
+Gas|46
+Entertainment|21

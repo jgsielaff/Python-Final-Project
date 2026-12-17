@@ -1,4 +1,5 @@
-Housing|270
-Food|90
-Gas|340.55
-Insurance|49.99
+Entertainment|45
+Food|75
+Rent|300
+Gas|90
+Subs|20
